@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dress Rescue — Circular by Zara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- SOUND TOGGLE (always visible) -->
+  <button id="sound-toggle" class="icon-btn" aria-label="Activar o desactivar sonido">
+    <span id="sound-icon">🔊</span>
+  </button>
+
+  <!-- ============ PANTALLA INICIAL ============ -->
+  <section class="screen active" id="screen-start">
+    <div class="center-col">
+      <img src="imagenes/logo.jpeg" alt="Circular by Zara" class="logo">
+      <h1 class="title-xl">DRESS&nbsp;RESCUE</h1>
+      <p class="subtitle">Rescatá prendas, sumá puntos y descubrí cómo la moda también puede ser circular.</p>
+      <button class="btn-primary" id="btn-start">COMENZAR</button>
+      <p class="footnote">Prototipo académico — Universidad de Palermo</p>
+    </div>
+  </section>
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section class="screen" id="screen-countdown">
+    <div class="center-col">
+      <div id="countdown-number">3</div>
+    </div>
+  </section>
+
+  <!-- ============ JUEGO ============ -->
+  <section class="screen" id="screen-game">
+    <div class="hud">
+      <div class="hud-item"><span class="hud-icon">⏱</span><span id="hud-time">60</span></div>
+      <div class="hud-item"><span class="hud-icon">⭐</span><span id="hud-score">0</span></div>
+      <div class="hud-item"><span class="hud-icon">🏆</span><span id="hud-record">0</span></div>
+      <div class="hud-item"><span class="hud-icon">❤️</span><span id="hud-lives">❤️❤️❤️</span></div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <div id="game-field">
+      <div id="catcher">
+        <span class="catcher-label">CIRCULAR</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA FINAL ============ -->
+  <section class="screen" id="screen-end">
+    <div class="center-col">
+      <p class="eyebrow">¡MISIÓN CUMPLIDA!</p>
+      <h2 class="title-lg">Rescataste <span id="end-garments">0</span> prendas</h2>
+      <p class="score-final"><span id="end-score">0</span> / 200 puntos</p>
+      <p class="end-message" id="end-message"></p>
+      <button class="btn-primary" id="btn-voucher">VER MI RECOMPENSA</button>
+      <button class="btn-secondary" id="btn-replay">🔄 VOLVER A JUGAR</button>
+    </div>
+    <div id="confetti-layer"></div>
+  </section>
+
+  <!-- ============ VOUCHER ============ -->
+  <section class="screen" id="screen-voucher">
+    <div class="center-col">
+      <div class="voucher-card" id="voucher-card">
+        <p class="voucher-brand">ZARA CIRCULAR</p>
+        <p class="voucher-kicker">RECOMPENSA</p>
+        <div class="voucher-points">
+          <span id="voucher-points">0</span>
+          <span class="voucher-points-label">puntos obtenidos</span>
+        </div>
+        <div class="voucher-code" id="voucher-code">ZC-0000-0000</div>
+        <p class="voucher-validity">Válido por 30 días</p>
+        <div class="qr-wrap" id="qr-code"></div>
+        <p class="qr-hint">Escaneá el QR o hacé clic para continuar</p>
+      </div>
+      <div class="voucher-actions">
+        <button class="btn-secondary small" id="btn-download-voucher">📄 Descargar PNG</button>
+        <button class="btn-secondary small" id="btn-share">📱 Compartir</button>
+      </div>
+      <button class="btn-primary" id="btn-replay-2">🔄 VOLVER A JUGAR</button>
+    </div>
+  </section>
+
+  <!-- ============ DETALLE VOUCHER (simula escaneo QR) ============ -->
+  <section class="screen" id="screen-detail">
+    <div class="center-col">
+      <p class="eyebrow">Voucher Zara Circular</p>
+      <p class="detail-code" id="detail-code">ZC-0000-0000</p>
+      <p class="detail-points"><span id="detail-points">0</span> puntos</p>
+      <p class="detail-status">✔ Disponible</p>
+      <button class="btn-primary" id="btn-add-points">AGREGAR PUNTOS A MI CUENTA</button>
+      <div class="loader" id="loader" hidden><div class="loader-bar"></div></div>
+      <div id="success-block" hidden>
+        <p class="success-check">✔</p>
+        <p class="success-text">¡Puntos agregados correctamente!</p>
+        <p class="success-points">Se acreditaron ⭐ <span id="success-points">0</span> puntos en tu cuenta Zara.</p>
+        <p class="disclaimer">Simulación realizada únicamente con fines académicos. No existe conexión con los sistemas oficiales de Zara.</p>
+      </div>
+      <button class="btn-secondary" id="btn-back-voucher">← Volver al voucher</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
